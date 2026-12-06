@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_chatbot_conversation_form" model="ir.ui.view">
+        <field name="name">ai.chatbot.conversation.form</field>
+        <field name="model">ai.chatbot.conversation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <field name="chat_html" readonly="1" nolabel="1"/>
+                    <group>
+                        <field name="user_input" placeholder="Type your message here..."/>
+                    </group>
+                    <button name="action_send" type="object" string="Send"
+                            class="btn-primary"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_chatbot_conversation_tree" model="ir.ui.view">
+        <field name="name">ai.chatbot.conversation.tree</field>
+        <field name="model">ai.chatbot.conversation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_ai_chatbot_conversation" model="ir.actions.act_window">
+        <field name="name">AI Chatbot</field>
+        <field name="res_model">ai.chatbot.conversation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_ai_chatbot_root" name="AI Chatbot"
+              action="action_ai_chatbot_conversation" sequence="50"/>
+</odoo>
